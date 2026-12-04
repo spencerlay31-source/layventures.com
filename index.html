@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lay Ventures</title>
+<meta name="description" content="Lay Ventures LLC is Spencer Lay's company in Columbus, Ohio. It holds FocusFlow, an iPhone app, and Lay Consulting, which builds AI systems and financial models for small firms.">
+<meta property="og:title" content="Lay Ventures">
+<meta property="og:description" content="Spencer Lay's company in Columbus, Ohio. It holds FocusFlow, an iPhone app, and Lay Consulting, which builds AI systems and financial models for small firms.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c2140'/%3E%3Ccircle cx='16' cy='16' r='9.5' fill='none' stroke='%23f3f5f8' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='16' r='4' fill='none' stroke='%23f3f5f8' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap" rel="stylesheet">
+<style>
+/* Lay Ventures: a one-person holding company, drawn like its own paperwork.
+   IDEA    the company seal. One engraved rosette, the kind printed on share certificates,
+           beside the name set very large. Everything else is a ruled statement of holdings.
+   COLOR   one ink. Deep blue on cool bond paper; pale blue on midnight at night. A stamp red marks what is live.
+   TYPE    Newsreader (light, large optical size) for the name and text; IBM Plex Mono for labels and figures.
+   LAYOUT  laptop: name left, seal right, then a ruled table of two holdings; phone: name, seal, rows stacked. */
+:root{
+  color-scheme:light dark;
+  --paper:light-dark(#f3f5f8,#081423);
+  --ink:light-dark(#0c2140,#e1e9f5);
+  --mute:light-dark(#4a5e7b,#93a7c2);
+  --line:light-dark(#c3cedd,#203450);
+  --engrave:light-dark(#1b4c8c,#78aaea);
+  --stamp:light-dark(#c63a22,#ff7a5e);
+  --serif:"Newsreader","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --gut:max(5vw,18px);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+@view-transition{navigation:auto}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 19px/1.5 var(--serif);font-optical-sizing:auto;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--ink);color:var(--paper)}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.18em}
+a:focus-visible{outline:2px solid var(--engrave);outline-offset:4px;border-radius:2px}
+p,h1,h2,h3,dl,dd,ol,ul{margin:0;padding:0}
+.wrap{max-width:1360px;margin:0 auto;padding:0 var(--gut)}
+.mono{font:400 12.5px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase}
+.side{font-style:italic;font-size:19px;line-height:1.3;color:var(--mute)}
+
+/* masthead */
+.mast{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 28px;padding-top:22px;padding-bottom:14px;border-bottom:1px solid var(--ink)}
+.mast .where{color:var(--mute)}
+.mast nav{display:flex;gap:22px}
+.mast nav a{text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
+.mast nav a:hover{border-bottom-color:currentColor}
+
+/* hero */
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr);align-items:end;min-height:clamp(420px,46vw,660px);padding-top:clamp(28px,5vw,72px);padding-bottom:clamp(20px,3vw,40px)}
+.hero h1{position:relative;z-index:2;font-weight:300;font-size:clamp(76px,15.4vw,236px);line-height:.84;letter-spacing:-.045em;font-variation-settings:"opsz" 72;margin-left:-.04em}
+.hero h1 span{display:block}
+.hero h1 em{font-style:italic;font-weight:300;letter-spacing:-.05em}
+.hero .kicker{position:relative;z-index:2;font-style:italic;font-size:clamp(19px,1.7vw,24px);color:var(--mute);margin-bottom:clamp(12px,1.6vw,22px)}
+.seal{position:absolute;z-index:1;right:calc(var(--gut) - 2vw);top:50%;width:min(47vw,640px);aspect-ratio:1;transform:translateY(-52%);color:var(--engrave);pointer-events:none;overflow:clip;border-radius:50%}
+.seal canvas,.seal svg{position:absolute;inset:0;width:100%;height:100%}
+.seal svg text{font:500 25px var(--mono);letter-spacing:.2em;fill:var(--ink)}
+.seal .ring{transform-origin:50% 50%;animation:turn 240s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+
+/* statement */
+.thesis{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px 32px;padding-top:26px;padding-bottom:clamp(48px,7vw,104px);border-top:1px solid var(--ink)}
+.thesis .side{grid-column:span 3;padding-top:.5em}
+.thesis p.big{grid-column:span 9}
+.thesis p.big{font-size:clamp(24px,2.7vw,38px);line-height:1.22;font-weight:300;letter-spacing:-.012em;max-width:25em;text-wrap:pretty}
+.thesis p.big b{font-weight:500}
+
+/* holdings */
+.head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;padding-bottom:12px}
+.head h2{font-weight:400;font-style:italic;font-size:19px;line-height:1.3;color:var(--mute)}
+.head span{color:var(--mute)}
+.holding{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px 32px;align-items:start;padding:clamp(26px,3.4vw,46px) 0;border-top:1px solid var(--ink);text-decoration:none;isolation:isolate}
+.holding:last-child{border-bottom:1px solid var(--ink)}
+.holding.past::before{content:none}
+.holding.past .live i{background:none;border:1.5px solid var(--mute)}
+.holding::before{content:"";position:absolute;z-index:-1;inset:0 calc(var(--gut) * -1);background:var(--ink);transform:scaleY(0);transform-origin:50% 100%;transition:transform .42s cubic-bezier(.2,.7,.1,1)}
+.holding .name{grid-column:span 7}
+.holding .what{grid-column:span 3}
+.holding .figs{grid-column:span 2}
+.holding h3{font-weight:300;font-size:clamp(44px,5.7vw,86px);line-height:.95;letter-spacing:-.035em;font-variation-settings:"opsz" 72;text-wrap:balance}
+.holding .kind{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:16px;color:var(--mute);transition:color .3s}
+.holding .live{display:inline-flex;align-items:center;gap:8px;color:var(--ink);transition:color .3s}
+.holding .live i{width:7px;height:7px;border-radius:50%;background:var(--stamp)}
+.holding .what{font-size:19px;line-height:1.45;max-width:27em;padding-top:.5em;text-wrap:pretty}
+.figs{display:grid;gap:14px;padding-top:.55em}
+.figs div{display:grid;gap:1px}
+.figs dt{order:2;color:var(--mute);transition:color .3s}
+.figs dd{font-size:34px;line-height:1;font-weight:400;letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums}
+.figs dd.word{font-style:italic;font-weight:300}
+.go{display:inline-flex;align-items:center;gap:12px;margin-top:clamp(22px,3vw,40px);padding-bottom:3px;border-bottom:1px solid currentColor}
+.go svg{width:15px;height:15px;transition:transform .3s cubic-bezier(.2,.7,.1,1)}
+@media (hover:hover){
+  .holding,.holding h3,.holding .what,.holding .figs dd,.holding .go{transition:color .3s}
+  .holding:hover{color:var(--paper)}
+  .holding:hover::before{transform:scaleY(1)}
+  .holding:hover .kind,.holding:hover .figs dt{color:color-mix(in srgb,var(--paper) 68%,var(--ink))}
+  .holding:hover .live{color:var(--paper)}
+  .holding:hover .go svg{transform:translate(4px,0)}
+  .holding:hover .go svg.out{transform:translate(3px,-3px)}
+  .holding.past:hover{color:var(--ink)}
+  .holding.past:hover .kind,.holding.past:hover .figs dt{color:var(--mute)}
+  .holding.past:hover .live{color:var(--ink)}
+}
+
+/* record + about */
+.lower{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px;padding-top:clamp(56px,8vw,120px);padding-bottom:clamp(56px,8vw,120px)}
+.lower>.side{grid-column:span 3;padding-top:.3em}
+.lower .about{grid-column:span 5}
+.lower .record{grid-column:span 4}
+.about p{max-width:31em;text-wrap:pretty}
+.about p+p{margin-top:.9em}
+.about p.lead{font-size:clamp(23px,2.1vw,29px);line-height:1.28;font-weight:300;letter-spacing:-.008em}
+.record{display:grid;align-content:start;border-top:1px solid var(--ink)}
+.record div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.record dt{font-style:italic;color:var(--mute)}
+.record dd{font-size:18px;line-height:1.35}
+
+/* contact */
+.contact{border-top:1px solid var(--ink);padding-top:22px;padding-bottom:clamp(40px,6vw,84px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px 32px}
+.contact>div{grid-column:span 9}
+.contact>.side{grid-column:span 3;padding-top:.8em}
+.mail{display:inline-block;font-weight:300;font-size:clamp(27px,5.3vw,84px);line-height:1.05;letter-spacing:-.035em;font-variation-settings:"opsz" 72;text-decoration:none;overflow-wrap:anywhere;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .5s cubic-bezier(.2,.7,.1,1)}
+.mail:hover,.mail:focus-visible{background-size:100% 1px}
+.contact .sub{margin-top:18px;color:var(--mute);font-size:18px}
+.contact .sub a{color:var(--ink)}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding-top:16px;padding-bottom:26px;color:var(--mute)}
+
+/* arrival */
+@media (prefers-reduced-motion:no-preference){
+  .hero h1 span{animation:rise .9s cubic-bezier(.2,.7,.1,1) both}
+  .hero h1 span+span{animation-delay:.08s}
+  .seal{animation:settle 1.4s cubic-bezier(.2,.7,.1,1) both}
+  @keyframes rise{from{transform:translateY(.16em);opacity:0}}
+  @keyframes settle{from{opacity:0;transform:translateY(-52%) rotate(-14deg) scale(.96)}}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .seal .ring{animation:none}
+  .holding::before,.go svg,.mail{transition:none}
+}
+
+@media (max-width:980px){
+  .holding .name{grid-column:span 7}
+  .holding .what{grid-column:span 5}
+  .holding .figs{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 24px}
+  .lower .about{grid-column:span 9}
+  .lower .record{grid-column:4/-1}
+}
+@media (max-width:700px){
+  body{font-size:18px}
+  .mast .where{display:none}
+  .hero{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding-top:34px;padding-bottom:0}
+  .hero h1{font-size:clamp(64px,21.5vw,150px)}
+  .seal{order:2;position:relative;right:auto;top:auto;transform:none;align-self:flex-end;width:min(104%,440px);margin:-15vw -13vw 22px 0}
+  @keyframes settle{from{opacity:0;transform:rotate(-14deg) scale(.96)}}
+  .thesis,.contact,.lower{grid-template-columns:minmax(0,1fr)}
+  .thesis>*,.contact>*,.lower>*,.holding>*{grid-column:1/-1 !important;grid-row:auto !important}
+  .thesis .side,.contact>.side,.lower>.side{padding-top:0}
+  .holding{grid-template-columns:minmax(0,1fr);gap:14px}
+  .holding .what{padding-top:0;font-size:19px}
+  .holding .figs{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:6px}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="mast mono">
+    <span>Lay Ventures LLC</span>
+    <span class="where" id="where">Columbus, Ohio</span>
+    <nav aria-label="Sections">
+      <a href="#holdings">Holdings</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</div>
+
+<header class="wrap hero">
+  <div class="seal" aria-hidden="true">
+    <canvas id="rosette"></canvas>
+    <svg viewBox="0 0 1000 1000">
+      <defs><path id="circ" d="M500,500 m-338,0 a338,338 0 1,1 676,0 a338,338 0 1,1 -676,0"/></defs>
+      <g class="ring"><text><textPath href="#circ" textLength="2096" lengthAdjust="spacing">LAY VENTURES LLC  ·  COLUMBUS, OHIO  ·  FORMED OCTOBER 2026  ·  </textPath></text></g>
+    </svg>
+  </div>
+  <div>
+    <p class="kicker">A holding company of one</p>
+    <h1><span>Lay </span><span>Ventures</span></h1>
+  </div>
+</header>
+
+<main>
+  <section class="wrap">
+    <div class="thesis">
+      <span class="side">The company</span>
+      <p class="big">Lay Ventures is <b>Spencer Lay's company</b>. It holds two businesses, both built and run by one person working with Claude: an app that makes people earn their screen time, and a practice that builds AI systems and financial models for small firms.</p>
+    </div>
+  </section>
+
+  <section class="wrap" id="holdings" aria-labelledby="hh">
+    <div class="head">
+      <h2 id="hh">Holdings</h2>
+      <span class="mono">As of December 3, 2026</span>
+    </div>
+
+    <a class="holding" href="https://getfocusflow.app">
+      <div class="name">
+        <h3>FocusFlow</h3>
+        <p class="kind mono"><span class="live"><i></i>Live on the App Store</span><span>iPhone app · since October 5, 2026</span></p>
+        <span class="go mono">getfocusflow.app <svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span>
+      </div>
+      <p class="what">Locks your distracting apps until you finish your tasks. A photo of the work, checked by AI, earns the time back. Family accounts let parents set the tasks.</p>
+      <dl class="figs">
+        <div><dt class="mono">From 21 ratings</dt><dd>5.0</dd></div>
+        <div><dt class="mono">Releases in 8 weeks</dt><dd>16</dd></div>
+      </dl>
+    </a>
+
+    <a class="holding" href="consulting/">
+      <div class="name">
+        <h3>Lay Consulting</h3>
+        <p class="kind mono"><span class="live"><i></i>Open for projects</span><span>Services · small firms</span></p>
+        <span class="go mono">See the work <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span>
+      </div>
+      <p class="what">AI systems and financial models, built with Claude. A free audit of where your week goes, then systems that take the repeat work off your plate, and a lesson in running them yourself.</p>
+      <dl class="figs">
+        <div><dt class="mono">First audit</dt><dd class="word">Free</dd></div>
+        <div><dt class="mono">Pricing</dt><dd class="word">Per project</dd></div>
+      </dl>
+    </a>
+
+    <div class="holding past">
+      <div class="name">
+        <h3>L&amp;F Pressure Washing</h3>
+        <p class="kind mono"><span class="live"><i></i>No longer operating</span><span>Service business · the first one</span></p>
+      </div>
+      <p class="what">Spencer's first business, started at 15: washing driveways door to door.</p>
+      <dl class="figs">
+        <div><dt class="mono">Age at the start</dt><dd>15</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="wrap" id="about" aria-label="About">
+    <div class="lower">
+      <span class="side">About</span>
+      <div class="about">
+        <p class="lead">Everything here is built by Spencer Lay, a finance student at Ohio State's Fisher College of Business, with Claude.</p>
+        <p>Spencer started a first business at 15, washing driveways door to door. In 2026 Spencer built FocusFlow solo, shipped 16 App Store releases in its first eight weeks, and interned in private investing at MAD Capital Partners and in business development at Pickworth GTM, building with Claude in each job.</p>
+        <p>FocusFlow's daily work is done by 18 scheduled agents, each with an off switch. Lay Consulting builds the same kind of system for other firms.</p>
+      </div>
+      <dl class="record">
+        <div><dt>Legal name</dt><dd>Lay Ventures LLC</dd></div>
+        <div><dt>Formed</dt><dd>October 2026, Ohio</dd></div>
+        <div><dt>Based</dt><dd>Columbus, Ohio</dd></div>
+        <div><dt>Run by</dt><dd>Spencer Lay</dd></div>
+        <div><dt>Holdings</dt><dd>FocusFlow, Lay Consulting</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="wrap" id="contact" aria-label="Contact">
+    <div class="contact">
+      <span class="side">Contact</span>
+      <div>
+        <a class="mail" href="mailto:spencerlay31@gmail.com">spencerlay31@gmail.com</a>
+        <p class="sub">For help with FocusFlow, write to <a href="mailto:support@getfocusflow.app">support@getfocusflow.app</a>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap mono"><span>© 2026 Lay Ventures LLC</span><span>Columbus, Ohio</span></div>
+</footer>
+
+<script>
+{
+  /* The seal: three bands of lathe-work, the pattern engraved on share certificates. */
+  const cv=document.getElementById('rosette'),ctx=cv.getContext('2d');
+  const still=matchMedia('(prefers-reduced-motion: reduce)');
+  let size=0,t=0,raf=0,seen=true;
+  const band=(R,A,n,K,ph,alpha,w)=>{
+    ctx.globalAlpha=alpha;ctx.lineWidth=w;
+    for(let k=0;k<K;k++){
+      const off=ph+k*2*Math.PI/K;
+      ctx.beginPath();
+      for(let i=0;i<=720;i++){
+        const a=i/720*2*Math.PI,r=(R+A*Math.sin(n*a+off))*size/2;
+        const x=size/2+r*Math.cos(a),y=size/2+r*Math.sin(a);
+        i?ctx.lineTo(x,y):ctx.moveTo(x,y);
+      }
+      ctx.stroke();
+    }
+  };
+  const circle=(R,alpha,w)=>{ctx.globalAlpha=alpha;ctx.lineWidth=w;ctx.beginPath();ctx.arc(size/2,size/2,R*size/2,0,2*Math.PI);ctx.stroke()};
+  const draw=()=>{
+    const dpr=Math.min(devicePixelRatio||1,2),box=cv.clientWidth;
+    if(cv.width!==Math.round(box*dpr)){cv.width=cv.height=Math.round(box*dpr)}
+    size=cv.width;
+    const px=dpr*Math.max(.55,box/900);
+    ctx.clearRect(0,0,size,size);
+    ctx.strokeStyle=getComputedStyle(cv).color;
+    band(.875,.085,30,9,t,.55,px*.8);
+    circle(.975,.9,px*1.1);circle(.775,.9,px*1.1);circle(.762,.5,px*.7);
+    circle(.59,.9,px*1.1);circle(.577,.5,px*.7);
+    band(.33,.235,9,18,-t*.6,.5,px*.8);
+    band(.33,.09,18,6,t*.9,.38,px*.7);
+    ctx.globalAlpha=1;
+  };
+  const loop=()=>{t+=.0016;draw();raf=requestAnimationFrame(loop)};
+  const run=()=>{cancelAnimationFrame(raf);raf=0;if(seen&&!still.matches&&!document.hidden)loop();else draw()};
+  new ResizeObserver(run).observe(cv);
+  new IntersectionObserver(e=>{seen=e[0].isIntersecting;run()}).observe(cv);
+  document.addEventListener('visibilitychange',run);
+  still.addEventListener('change',run);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',run);
+  new MutationObserver(run).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+  /* Local time in Columbus, so a visitor knows whether anyone is awake. */
+  const where=document.getElementById('where');
+  const tick=()=>{
+    try{where.textContent='Columbus, Ohio · '+new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'}).format(new Date())+' ET'}catch(e){}
+  };
+  tick();setInterval(tick,20000);
+}
+</script>
+</body>
+</html>

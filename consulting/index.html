@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lay Consulting</title>
+<meta name="description" content="Spencer Lay builds AI systems and financial models for small firms, using Claude. A free audit first, then per-project builds, and a lesson in running them yourself.">
+<meta property="og:title" content="Lay Consulting">
+<meta property="og:description" content="AI systems and financial models for small firms, built with Claude. A free audit first, then per-project builds.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c2140'/%3E%3Ccircle cx='16' cy='16' r='9.5' fill='none' stroke='%23f3f5f8' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='16' r='4' fill='none' stroke='%23f3f5f8' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap" rel="stylesheet">
+<style>
+/* Lay Consulting: one person's practice, set as a ledger of finished work.
+   IDEA    the work ledger. Each project is a ruled row with the one number that sizes it set very large.
+           Above it, one working drawing of what a system does: what comes in, what the agents do, what you get.
+   COLOR   the Lay Ventures ink. Deep blue on cool bond paper; one ink-filled band for the drawing; stamp red for approval.
+   TYPE    Newsreader (light, large optical size) for statements, numbers and text; IBM Plex Mono for tools, dates and status.
+   LAYOUT  laptop: statement, the drawing full width, then number-left rows; phone: everything in one column. */
+:root{
+  color-scheme:light dark;
+  --paper:light-dark(#f3f5f8,#081423);
+  --ink:light-dark(#0c2140,#e1e9f5);
+  --mute:light-dark(#4a5e7b,#93a7c2);
+  --line:light-dark(#c3cedd,#203450);
+  --engrave:light-dark(#1b4c8c,#78aaea);
+  --stamp:light-dark(#c63a22,#ff7a5e);
+  --band:light-dark(#0c2140,#0e2037);
+  --on-band:#e4ecf7;
+  --band-mute:#9db2d0;
+  --band-line:#2b4468;
+  --band-wire:#78aaea;
+  --band-stamp:#ff7a5e;
+  --serif:"Newsreader","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --gut:max(5vw,18px);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+@view-transition{navigation:auto}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:76px;overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 19px/1.5 var(--serif);font-optical-sizing:auto;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--ink);color:var(--paper)}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.18em}
+a:focus-visible{outline:2px solid var(--engrave);outline-offset:4px;border-radius:2px}
+p,h1,h2,h3,h4,dl,dd,ol,ul{margin:0;padding:0}
+ol,ul{list-style:none}
+.wrap{max-width:1360px;margin:0 auto;padding:0 var(--gut)}
+.mono{font:400 12.5px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase}
+.side{font-style:italic;font-size:19px;line-height:1.3;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px 32px}
+
+/* masthead */
+.bar{position:sticky;top:0;z-index:10;background:var(--paper)}
+.mast{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 28px;padding-top:22px;padding-bottom:14px;border-bottom:1px solid var(--ink)}
+.mast a{text-decoration:none}
+.mast .where{color:var(--mute)}
+.mast .where a{color:inherit;border-bottom:1px solid var(--line)}
+.mast .where a:hover{color:var(--ink);border-bottom-color:currentColor}
+.mast nav{display:flex;gap:22px}
+.mast nav a{padding:4px 0;border-bottom:1px solid transparent}
+.mast nav a:hover{border-bottom-color:currentColor}
+
+/* statement */
+.hero{padding-top:clamp(40px,7vw,104px);padding-bottom:clamp(36px,5vw,72px)}
+.status{display:inline-flex;align-items:center;gap:9px;margin-bottom:clamp(18px,2.4vw,32px)}
+.status i{width:7px;height:7px;border-radius:50%;background:var(--stamp)}
+.hero h1{font-weight:300;font-size:clamp(44px,8.3vw,128px);line-height:.93;letter-spacing:-.042em;font-variation-settings:"opsz" 72;max-width:10.6em;margin-left:-.03em;text-wrap:balance}
+.intro{padding-top:26px;padding-bottom:clamp(48px,7vw,104px);border-top:1px solid var(--ink)}
+.intro .side{grid-column:span 3;padding-top:.5em}
+.intro .say{grid-column:span 9}
+.intro p.big{font-size:clamp(24px,2.7vw,38px);line-height:1.22;font-weight:300;letter-spacing:-.012em;max-width:25em;text-wrap:pretty}
+.intro p.big b{font-weight:500}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 30px;margin-top:clamp(24px,3vw,38px)}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 22px;background:var(--ink);color:var(--paper);text-decoration:none;border-radius:2px;transition:background .2s}
+.btn:hover{background:var(--engrave)}
+.link{display:inline-flex;align-items:center;gap:12px;padding-bottom:3px;border-bottom:1px solid currentColor;text-decoration:none}
+.btn svg,.link svg{width:15px;height:15px;transition:transform .3s cubic-bezier(.2,.7,.1,1)}
+.btn:hover svg{transform:translateX(4px)}
+.link:hover svg{transform:translateY(3px)}
+
+/* the drawing */
+.band{background:var(--band);color:var(--on-band);padding:clamp(44px,6vw,88px) 0 clamp(40px,5vw,72px)}
+.band a:focus-visible{outline-color:var(--band-wire)}
+.bandhead{padding-bottom:clamp(28px,4vw,52px)}
+.bandhead h2{grid-column:span 6;font-weight:300;font-size:clamp(34px,4.4vw,64px);line-height:1;letter-spacing:-.03em;font-variation-settings:"opsz" 72;text-wrap:balance}
+.bandhead p{grid-column:8/-1;color:var(--band-mute);max-width:30em;align-self:end;text-wrap:pretty}
+.flow{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr);gap:clamp(40px,8vw,128px)}
+.flow>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.wire{fill:none;stroke:var(--band-wire);stroke-width:1.1;stroke-dasharray:2 7;stroke-linecap:round;animation:run 1.8s linear infinite}
+@keyframes run{to{stroke-dashoffset:-18}}
+.col{position:relative;z-index:1}
+.col h3{font-weight:400;font-style:italic;font-size:19px;color:var(--band-mute);padding-bottom:12px}
+.items li{padding:13px 0 12px;border-top:1px solid var(--band-line);font-size:20px;line-height:1.25}
+.items li:last-child{border-bottom:1px solid var(--band-line)}
+.items small{display:block;font-size:15.5px;color:var(--band-mute);margin-top:3px}
+.col.out .items li{padding-left:18px}
+.engine{border:1px solid var(--band-wire);background:color-mix(in srgb,var(--band) 86%,var(--band-wire));padding:6px 22px}
+.engine li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;align-items:baseline;padding:15px 0 14px;border-top:1px solid var(--band-line)}
+.engine li:first-child{border-top:0}
+.engine li i{font-style:italic;font-size:26px;line-height:1;color:var(--band-wire)}
+.engine li b{display:block;font-weight:500;font-size:21px;line-height:1.2}
+.engine li span{display:block;color:var(--band-mute);font-size:16px;line-height:1.4;margin-top:3px}
+.gate{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:clamp(30px,4vw,52px);font-size:clamp(21px,2vw,27px);font-weight:300;line-height:1.25}
+.stampmark{display:inline-block;padding:7px 11px 6px;border:1.5px solid var(--band-stamp);color:var(--band-stamp);border-radius:3px;transform:rotate(-3deg);font-weight:500}
+
+/* ledger */
+.sec{padding-top:clamp(56px,8vw,120px)}
+.sechead{padding-bottom:clamp(20px,3vw,36px)}
+.sechead h2{grid-column:span 6;font-weight:300;font-size:clamp(44px,6.2vw,96px);line-height:.95;letter-spacing:-.04em;font-variation-settings:"opsz" 72}
+.sechead p{grid-column:8/-1;color:var(--mute);max-width:30em;align-self:end;padding-bottom:.5em;text-wrap:pretty}
+.group{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 24px;padding:clamp(30px,4vw,54px) 0 12px;border-bottom:1px solid var(--ink)}
+.group h3{font-weight:400;font-style:italic;font-size:clamp(23px,2.1vw,29px);line-height:1.2}
+.group span{color:var(--mute)}
+.row{padding:clamp(24px,3vw,40px) 0;border-bottom:1px solid var(--line)}
+.row .num{grid-column:span 3}
+.row .num b{display:block;font-weight:300;font-size:clamp(64px,8.2vw,124px);line-height:.82;letter-spacing:-.05em;font-variation-settings:"opsz" 72;font-variant-numeric:lining-nums;margin-left:-.04em}
+.row .num span{display:block;color:var(--mute);margin-top:14px;max-width:16em}
+.row .body{grid-column:span 6;padding-top:.2em}
+.row h4{font-weight:400;font-size:clamp(26px,2.5vw,34px);line-height:1.1;letter-spacing:-.015em}
+.row .where{font-style:italic;color:var(--mute);margin-top:5px}
+.row .body>p:not(.where){margin-top:14px;max-width:33em;text-wrap:pretty}
+.tags{grid-column:span 3;display:grid;align-content:start;gap:7px;padding-top:.75em;color:var(--mute)}
+.tags li{display:flex;align-items:baseline;gap:9px}
+.tags li::before{content:"";flex:none;width:9px;height:1px;background:currentColor;transform:translateY(-.3em)}
+.agents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin-top:18px;border-top:1px solid var(--line)}
+.agents li{padding:13px 0 12px;border-bottom:1px solid var(--line);font-size:17.5px;line-height:1.4}
+.agents b{display:block;font-weight:500;font-size:19px}
+.row.wide .body{grid-column:span 9}
+
+/* how */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
+.step{padding:22px 28px 30px 0}
+.step+.step{padding-left:28px;border-left:1px solid var(--line)}
+.step i{display:block;font-style:italic;font-weight:300;font-size:clamp(48px,5vw,72px);line-height:.9;color:var(--engrave)}
+.step h4{font-weight:400;font-size:28px;line-height:1.1;letter-spacing:-.015em;margin-top:16px}
+.step p{margin-top:8px;font-size:18px;line-height:1.45;text-wrap:pretty}
+.rules{margin-top:clamp(40px,6vw,84px)}
+.rules>.side{grid-column:span 3;padding-top:1.05em}
+.rules dl{grid-column:span 9;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;border-top:1px solid var(--ink)}
+.rules dl div{padding:20px 0 22px;border-bottom:1px solid var(--line)}
+.rules dt{font-size:26px;line-height:1.15;letter-spacing:-.012em}
+.rules dd{margin-top:7px;color:var(--mute);font-size:18px;line-height:1.45;max-width:25em;text-wrap:pretty}
+
+/* about + contact */
+.about{padding-top:clamp(56px,8vw,120px);padding-bottom:clamp(56px,8vw,120px)}
+.about>.side{grid-column:span 3;padding-top:.3em}
+.about .text{grid-column:span 5}
+.about .text p{max-width:31em;text-wrap:pretty}
+.about .text p+p{margin-top:.9em}
+.about p.lead{font-size:clamp(23px,2.1vw,29px);line-height:1.28;font-weight:300;letter-spacing:-.008em}
+.record{grid-column:span 4;display:grid;align-content:start;border-top:1px solid var(--ink)}
+.record div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.record dt{font-style:italic;color:var(--mute)}
+.record dd{font-size:18px;line-height:1.35}
+.contact{border-top:1px solid var(--ink);padding-top:22px;padding-bottom:clamp(40px,6vw,84px)}
+.contact>.side{grid-column:span 3;padding-top:.8em}
+.contact>div{grid-column:span 9}
+.contact h2{font-weight:300;font-size:clamp(34px,4.4vw,64px);line-height:1;letter-spacing:-.03em;font-variation-settings:"opsz" 72;text-wrap:balance}
+.contact p{margin-top:16px;max-width:30em;color:var(--mute);text-wrap:pretty}
+.mail{display:inline-block;margin-top:clamp(26px,3.4vw,48px);font-weight:300;font-size:clamp(27px,5.3vw,84px);line-height:1.05;letter-spacing:-.035em;font-variation-settings:"opsz" 72;text-decoration:none;overflow-wrap:anywhere;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .5s cubic-bezier(.2,.7,.1,1)}
+.mail:hover,.mail:focus-visible{background-size:100% 1px}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding-top:16px;padding-bottom:26px;color:var(--mute)}
+footer a{color:var(--ink)}
+
+@media (prefers-reduced-motion:no-preference){
+  .hero h1{animation:rise .9s cubic-bezier(.2,.7,.1,1) both}
+  @keyframes rise{from{transform:translateY(.12em);opacity:0}}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .wire{animation:none}
+  .btn,.btn svg,.link svg,.mail{transition:none}
+}
+
+@media (max-width:980px){
+  .bandhead h2,.sechead h2{grid-column:1/-1}
+  .bandhead p,.sechead p{grid-column:1/-1;padding-bottom:0}
+  .row .num{grid-column:span 4}
+  .row .body{grid-column:span 8}
+  .row.wide .body{grid-column:span 8}
+  .tags{grid-column:5/-1;grid-auto-flow:column;grid-auto-columns:max-content;gap:6px 22px;padding-top:0;display:flex;flex-wrap:wrap}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .step:nth-child(3){padding-left:0;border-left:0}
+  .step:nth-child(n+3){border-top:1px solid var(--line)}
+  .about .text{grid-column:span 9}
+  .record{grid-column:4/-1}
+  .flow{gap:clamp(28px,5vw,60px)}
+}
+@media (max-width:700px){
+  body{font-size:18px}
+  .bar{position:static}
+  .mast .where{order:3;flex-basis:100%}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .grid>*{grid-column:1/-1 !important}
+  .intro .side,.rules>.side,.about>.side,.contact>.side{padding-top:0}
+  .flow{grid-template-columns:minmax(0,1fr);gap:46px}
+  .flow>svg{display:none}
+  .col+.col::before{content:"";position:absolute;top:-36px;left:12px;height:26px;border-left:1.2px dashed var(--band-wire)}
+  .col.out .items li{padding-left:0}
+  .row .num{display:flex;align-items:flex-end;gap:16px}
+  .row .num b{font-size:clamp(64px,21vw,96px)}
+  .row .num span{margin:0 0 2px}
+  .agents{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .step,.step+.step{padding:20px 0 22px;border-left:0}
+  .step+.step{border-top:1px solid var(--line)}
+  .step{display:grid;grid-template-columns:54px minmax(0,1fr);column-gap:8px}
+  .step i{grid-row:span 2;font-size:54px}
+  .step h4{margin-top:4px}
+  .rules dl{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body id="top">
+
+<div class="bar">
+  <div class="wrap">
+    <div class="mast mono">
+      <a href="#top">Lay Consulting</a>
+      <span class="where">Part of <a href="../">Lay Ventures</a></span>
+      <nav aria-label="Sections">
+        <a href="#work">Work</a>
+        <a href="#how">Process</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </div>
+</div>
+
+<header class="wrap hero">
+  <p class="status mono"><i></i>Open for projects · Columbus, Ohio</p>
+  <h1>I build AI systems and financial models for small firms.</h1>
+</header>
+
+<main>
+  <section class="wrap">
+    <div class="intro grid">
+      <span class="side">Who and what</span>
+      <div class="say">
+        <p class="big">I'm <b>Spencer Lay</b>, a finance student at Ohio State. I use Claude to build agents that read, check and draft the work that eats your week, and models you can defend line by line. Then I teach you to run them.</p>
+        <div class="cta">
+          <a class="btn mono" href="#contact">Get in touch <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+          <a class="link mono" href="#work">See the work <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="maph">
+    <div class="wrap">
+      <div class="bandhead grid">
+        <h2 id="maph">What a system looks like</h2>
+        <p>The same shape runs under everything below: messy work comes in, agents do the reading and checking, and you get something finished to approve.</p>
+      </div>
+      <div class="flow" id="flow">
+        <svg id="wires" aria-hidden="true"></svg>
+        <div class="col in">
+          <h3>Comes in</h3>
+          <ul class="items" id="ins">
+            <li>Reports and PDFs<small>in whatever format they arrive</small></li>
+            <li>Emails and new leads<small>whatever lands in the inbox</small></li>
+            <li>New numbers<small>weekly, monthly or quarterly</small></li>
+            <li>A daily newsletter<small>funding rounds, new companies</small></li>
+          </ul>
+        </div>
+        <div class="col">
+          <h3>Claude agents</h3>
+          <ol class="engine" id="engine">
+            <li><i>1</i><div><b>Read</b><span>Pull the numbers and names out of every document.</span></div></li>
+            <li><i>2</i><div><b>Check</b><span>Match each figure to its source. If it can't be verified, leave it blank and flag it.</span></div></li>
+            <li><i>3</i><div><b>Score</b><span>Compare against your criteria, last period and the plan.</span></div></li>
+            <li><i>4</i><div><b>Draft</b><span>Write the report, the shortlist or the email.</span></div></li>
+          </ol>
+        </div>
+        <div class="col out">
+          <h3>You get</h3>
+          <ul class="items" id="outs">
+            <li>An updated report<small>with the problems flagged</small></li>
+            <li>A ranked shortlist<small>only the ones that fit your criteria</small></li>
+            <li>A spreadsheet that updates itself<small>re-checked on new numbers</small></li>
+            <li>Drafts to approve<small>replies, outreach, updates</small></li>
+          </ul>
+        </div>
+      </div>
+      <p class="gate"><span class="stampmark mono">Approved by a person</span>Nothing goes out until a person approves it.</p>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="work" aria-labelledby="workh">
+    <div class="sechead grid">
+      <h2 id="workh">Work</h2>
+      <p>Client details are left out on purpose. Each project shows the number that best explains its size.</p>
+    </div>
+
+    <div class="group"><h3>Sales research</h3><span class="mono">Business development intern · Pickworth GTM · 2026</span></div>
+
+    <article class="row grid">
+      <div class="num"><b>5</b><span class="mono">Claude agents, one pipeline</span></div>
+      <div class="body">
+        <h4>Daily prospect pipeline</h4>
+        <p class="where">For an outbound sales firm</p>
+        <p>Reads a venture newsletter every morning, pulls out newly funded companies and their investors, scores each against the firm's ideal customer, finds verified contacts through ZoomInfo and drafts outreach for a person to review and send. A contact that can't be verified stays blank instead of being guessed.</p>
+      </div>
+      <ul class="tags mono"><li>Claude Code subagents</li><li>ZoomInfo</li><li>Fit scoring</li><li>Quality checks</li></ul>
+    </article>
+
+    <article class="row grid">
+      <div class="num"><b>88</b><span class="mono">verified accounts from 1,300+</span></div>
+      <div class="body">
+        <h4>Account research</h4>
+        <p class="where">For a healthcare technology client</p>
+        <p>Identified the health-records vendor at more than 1,300 federally qualified health centers and delivered 88 verified accounts that shaped who the sales team went after. Also built agents for account research, email finding and Salesloft cadences.</p>
+      </div>
+    </article>
+
+    <div class="group"><h3>My own company</h3><span class="mono">Founder · FocusFlow, Lay Ventures LLC · 2026</span></div>
+
+    <article class="row grid">
+      <div class="num"><b>16</b><span class="mono">App Store releases in 8 weeks</span></div>
+      <div class="body">
+        <h4>FocusFlow</h4>
+        <p class="where">An iPhone app, built solo, live since October 5, 2026</p>
+        <p>Locks distracting apps until you finish your tasks, checked by an AI review of a photo of the work. Its first eight weeks added family accounts and a paid family plan, and it holds a 5.0 rating from 21 reviews. <a href="https://getfocusflow.app">getfocusflow.app</a></p>
+      </div>
+      <ul class="tags mono"><li>iOS</li><li>Web app</li><li>Claude API</li><li>Solo build</li></ul>
+    </article>
+
+    <article class="row grid wide">
+      <div class="num"><b>18</b><span class="mono">agents, each with an off switch</span></div>
+      <div class="body">
+        <h4>The agents that run it</h4>
+        <p class="where">Scheduled jobs that do the daily work of a one-person company</p>
+        <ul class="agents">
+          <li><b>Overnight coder</b>Takes roadmap items at night and opens code changes for review. A guard stops it from deploying.</li>
+          <li><b>Video editor</b>Takes raw clips, picks the best takes, cuts the silences and renders three edits to test.</li>
+          <li><b>Morning post-mortem</b>Grades yesterday's posts and shows where viewers dropped off.</li>
+          <li><b>Creator watch</b>Tracks 30 accounts and flags the formats that are breaking out.</li>
+          <li><b>Review replies</b>Answers five-star App Store reviews and drafts the rest for approval.</li>
+          <li><b>Monthly snapshot</b>Drafts an investor update on the 1st, misses included.</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <section class="wrap sec" id="how" aria-labelledby="howh">
+    <div class="sechead grid">
+      <h2 id="howh">How I work</h2>
+      <p>Paid per project. You see the plan before you pay for anything.</p>
+    </div>
+    <ol class="steps">
+      <li class="step"><i>1</i><h4>Audit</h4><p>Free. I sit with you and map where your week goes: deals, reports, models, email.</p></li>
+      <li class="step"><i>2</i><h4>Shortlist</h4><p>A one-page memo ranking three to five systems by the hours each saves. You choose.</p></li>
+      <li class="step"><i>3</i><h4>Build</h4><p>Each system is its own project, priced by what it's worth to you.</p></li>
+      <li class="step"><i>4</i><h4>Teach</h4><p>I show you how to run it and how to ask Claude for the next one yourself.</p></li>
+    </ol>
+    <div class="rules grid">
+      <span class="side">Four rules every build follows</span>
+      <dl>
+        <div><dt>Blank beats wrong</dt><dd>If a number or a name can't be traced to a source, it's left empty and flagged, never guessed.</dd></div>
+        <div><dt>A person approves what goes out</dt><dd>Agents draft. You send. Nothing reaches a client, partner or bank without your OK.</dd></div>
+        <div><dt>It's yours</dt><dd>Everything runs on your accounts and your files, with written steps, so you're never stuck with me.</dd></div>
+        <div><dt>Mistakes become checks</dt><dd>When a review catches a mistake, I add a check so that kind of mistake can't come back.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="wrap" id="about" aria-label="About">
+    <div class="about grid">
+      <span class="side">About</span>
+      <div class="text">
+        <p class="lead">I'm a finance student at Ohio State's Fisher College of Business, class of 2028, with a minor in entrepreneurship.</p>
+        <p>I started my first business at 15, washing driveways door to door. This year I built FocusFlow on my own and interned in sales research and private investing, building with Claude in every job.</p>
+        <p>Lay Consulting is how I do that work for firms directly, through my company, Lay Ventures LLC.</p>
+      </div>
+      <dl class="record">
+        <div><dt>School</dt><dd>Ohio State, Fisher College of Business</dd></div>
+        <div><dt>Class</dt><dd>2028, finance, entrepreneurship minor</dd></div>
+        <div><dt>Company</dt><dd><a href="../">Lay Ventures LLC</a></dd></div>
+        <div><dt>Based</dt><dd>Columbus, Ohio</dd></div>
+        <div><dt>Pricing</dt><dd>Free audit, then per project</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="wrap" id="contact" aria-labelledby="contacth">
+    <div class="contact grid">
+      <span class="side">Contact</span>
+      <div>
+        <h2 id="contacth">Have work that eats your week?</h2>
+        <p>Tell me what it is. The first step is a free audit, and you'll know what I'd build before you spend anything.</p>
+        <a class="mail" href="mailto:spencerlay31@gmail.com">spencerlay31@gmail.com</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap mono"><span>Lay Consulting is part of <a href="../">Lay Ventures LLC</a></span><span>© 2026 Spencer Lay · Columbus, Ohio</span></div>
+</footer>
+
+<script>
+{
+  /* Connect what comes in, through the agents, to what you get. */
+  const flow=document.getElementById('flow'),svg=document.getElementById('wires'),eng=document.getElementById('engine');
+  const ins=[...document.querySelectorAll('#ins li')],outs=[...document.querySelectorAll('#outs li')];
+  const curve=(x1,y1,x2,y2)=>{const m=(x1+x2)/2;return `<path class="wire" d="M${x1.toFixed(1)},${y1.toFixed(1)} C${m.toFixed(1)},${y1.toFixed(1)} ${m.toFixed(1)},${y2.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}"/>`};
+  const draw=()=>{
+    if(getComputedStyle(svg).display==='none'){svg.innerHTML='';return}
+    const f=flow.getBoundingClientRect(),e=eng.getBoundingClientRect();
+    const mid=e.top-f.top+e.height/2,step=Math.min(26,e.height/8);
+    let html='';
+    ins.forEach((c,i)=>{const r=c.getBoundingClientRect();html+=curve(r.right-f.left+6,r.top-f.top+r.height/2,e.left-f.left,mid+(i-1.5)*step)});
+    outs.forEach((c,i)=>{const r=c.getBoundingClientRect();html+=curve(e.right-f.left,mid+(i-1.5)*step,r.left-f.left+8,r.top-f.top+r.height/2)});
+    svg.innerHTML=html;
+  };
+  new ResizeObserver(draw).observe(flow);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+}
+</script>
+</body>
+</html>
